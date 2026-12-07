@@ -1,0 +1,31 @@
+name: Sync lab checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore locked packages
+        run: dotnet restore SyncLab.slnx --locked-mode
+      - name: Run xUnit against Kestrel and SQLite
+        run: dotnet test SyncLab.slnx --configuration Release --no-restore
+      - name: Replay the CLI walkthrough
+        run: |
+          set -o pipefail
+          printf 'approve\n' | dotnet run --project src/SyncLab --configuration Release --no-build -- demo | tee demo.txt
+          grep -F 'Blocked | Unmapped SKU WRAP-4 | invoices=0' demo.txt
+          grep -F 'same request ID and payload | total AUD 37.75 | invoices=1' demo.txt
+          grep -F 'Needs review | The CRM deal changed after approval. | invoice=1 | invoices=1' demo.txt

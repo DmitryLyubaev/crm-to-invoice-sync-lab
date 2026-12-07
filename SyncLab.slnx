@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SyncLab/SyncLab.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SyncLab.Tests/SyncLab.Tests.csproj" />
+  </Folder>
+</Solution>

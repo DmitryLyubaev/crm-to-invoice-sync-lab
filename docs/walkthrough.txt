@@ -1,0 +1,12 @@
+Dataverse-style CRM simulation | QuickBooks-style accounting simulation
+Blocked | Unmapped SKU WRAP-4 | invoices=0
+Mapping corrected | WRAP-4 -> ITEM-202
+Invoice preview | deal=DEAL-042 | customer=CUST-701 | AUD
+  ITEM-201 | 2 x 12.50 = 25.00
+  ITEM-202 | 3 x 4.25 = 12.75
+  Total AUD 37.75
+Type approve to create the invoice.
+Accounting committed the invoice and dropped the HTTP response.
+Saved requestid=a00e360a723847969e22998e48a877fe | restart the simulation host and sync client
+Reconciled | invoice=1 | same request ID and payload | total AUD 37.75 | invoices=1
+Needs review | The CRM deal changed after approval. | invoice=1 | invoices=1
